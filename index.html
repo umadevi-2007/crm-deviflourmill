@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Devi Flour Mill CRM</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="loginPage" class="login-page">
+      <div class="login-card">
+        <div class="login-brand">
+          <h1>Devi Flour Mill</h1>
+          <p>Professional CRM Platform</p>
+        </div>
+        <form id="loginForm" class="login-form">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required />
+
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" required />
+
+          <label class="checkbox-row">
+            <input id="rememberMe" type="checkbox" />
+            <span>Remember Me</span>
+          </label>
+
+          <button type="submit">Login</button>
+          <p id="loginMessage" class="message"></p>
+        </form>
+      </div>
+    </div>
+    <div id="appShell" class="app-shell hidden">
+      <aside class="sidebar">
+        <div class="brand-block">
+          <h2>Devi Flour Mill</h2>
+          <p>CRM Dashboard</p>
+        </div>
+        <nav>
+          <button class="nav-link active" data-target="dashboard">Dashboard</button>
+          <button class="nav-link" data-target="customers">Customers</button>
+          <button class="nav-link" data-target="orders">Grinding Orders</button>
+          <button class="nav-link" data-target="hotelOrders">Hotel / Bulk Orders</button>
+          <button class="nav-link" data-target="products">Ready-Made Products</button>
+          <button class="nav-link" data-target="inventory">Inventory</button>
+          <button class="nav-link" data-target="billing">Billing & Payments</button>
+          <button class="nav-link" data-target="tracking">Order Tracking</button>
+          <button class="nav-link" data-target="reports">Reports</button>
+          <button class="nav-link" data-target="notifications">Notifications</button>
+          <button class="nav-link" data-target="profile">User Profile</button>
+        </nav>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <div>
+            <h3 id="pageTitle">Dashboard</h3>
+            <p id="pageSubtitle">Welcome back to your mill operations hub.</p>
+          </div>
+          <div class="topbar-actions">
+            <button id="themeToggle" class="ghost-btn">🌙 Dark Mode</button>
+            <button id="logoutBtn" class="ghost-btn">Logout</button>
+          </div>
+        </header>
+
+        <section id="dashboard" class="panel active-panel">
+          <div class="hero-card">
+            <h2>Operations Overview</h2>
+            <p>Manage customers, grinding orders, inventory, billing, and reports from one place.</p>
+          </div>
+
+          <div class="stats-grid" id="dashboardStats"></div>
+
+          <div class="dashboard-grid">
+            <div class="card">
+              <h3>Recent Customers</h3>
+              <ul id="recentCustomers" class="list-stack"></ul>
+            </div>
+            <div class="card">
+              <h3>Quick Actions</h3>
+              <div class="action-list">
+                <button class="action-btn" data-target="orders">New Grinding Order</button>
+                <button class="action-btn" data-target="customers">Add Customer</button>
+                <button class="action-btn" data-target="inventory">Inventory Check</button>
+                <button class="action-btn" data-target="billing">Generate Invoice</button>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Notifications</h3>
+              <ul id="dashboardNotifications" class="list-stack"></ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="customers" class="panel">
+          <div class="section-head">
+            <div>
+              <h3>Customer Management</h3>
+              <p>Track regular, hotel, and wholesale customers.</p>
+            </div>
+          </div>
+          <div class="form-grid">
+            <form id="customerForm" class="card form-card">
+              <input type="hidden" id="customerId" />
+              <label>Customer Name</label>
+              <input id="customerName" required />
+              <label>Mobile Number</label>
+              <input id="customerMobile" required />
+              <label>Address</label>
+              <input id="customerAddress" />
+              <label>Customer Type</label>
+              <select id="customerType">
+                <option>Regular</option>
+                <option>Hotel</option>
+                <option>Wholesale</option>
+              </select>
+              <label>Previous Orders</label>
+              <input id="customerOrders" type="number" value="0" />
+              <label>Total Spending</label>
+              <input id="customerSpending" type="number" value="0" />
+              <label>Notes</label>
+              <textarea id="customerNotes"></textarea>
+              <div class="button-row">
+                <button type="submit">Save Customer</button>
+                <button type="button" id="cancelCustomer" class="secondary-btn">Cancel</button>
+              </div>
+            </form>
+            <div class="card">
+              <div class="section-head compact">
+                <h4>Search Customers</h4>
+              </div>
+              <input id="customerSearch" placeholder="Search by name or mobile" />
+              <div id="customerHistoryPanel" class="history-panel"></div>
+            </div>
+          </div>
+          <div class="card table-card">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Mobile</th>
+                  <th>Type</th>
+                  <th>Orders</th>
+                  <th>Spending</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="customerTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="orders" class="panel">
+          <div class="section-head">
+            <div>
+              <h3>Grinding Orders</h3>
+              <p>Track customer grinding requests from booking to delivery.</p>
+            </div>
+          </div>
+          <div class="form-grid">
+            <form id="orderForm" class="card form-card">
+              <input type="hidden" id="orderId" />
+              <label>Customer</label>
+              <input id="orderCustomer" required />
+              <label>Order Date</label>
+              <input id="orderDate" type="date" required />
+              <label>Product Type</label>
+              <select id="orderProductType">
+                <option>Rice</option>
+                <option>Wheat</option>
+                <option>Ragi</option>
+                <option>Sugar</option>
+                <option>Chilli</option>
+                <option>Turmeric</option>
+                <option>Coriander</option>
+                <option>Others</option>
+              </select>
+              <label>Quantity</label>
+              <input id="orderQuantity" type="number" required />
+              <label>Grinding Charge</label>
+              <input id="orderCharge" type="number" required />
+              <label>Delivery Date</label>
+              <input id="orderDeliveryDate" type="date" required />
+              <label>Order Status</label>
+              <select id="orderStatus">
+                <option>Received</option>
+                <option>Grinding</option>
+                <option>Ready</option>
+                <option>Delivered</option>
+              </select>
+              <div class="button-row">
+                <button type="submit">Save Order</button>
+                <button type="button" id="cancelOrder" class="secondary-btn">Cancel</button>
+              </div>
+            </form>
+            <div class="card">
+              <div class="section-head compact">
+                <h4>Search Orders</h4>
+              </div>
+              <input id="orderSearch" placeholder="Search by customer or product" />
+            </div>
+          </div>
+          <div class="card table-card">
+            <table>
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>Product</th>
+                  <th>Quantity</th>
+                  <th>Charge</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="orderTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="hotelOrders" class="panel">
+          <div class="section-head">
+            <div>
+              <h3>Hotel / Bulk Orders</h3>
+              <p>Manage bulk delivery requirements for hotels and wholesale buyers.</p>
+            </div>
+          </div>
+          <div class="form-grid">
+            <form id="hotelOrderForm" class="card form-card">
+              <input type="hidden" id="hotelOrderId" />
+              <label>Hotel Name</label>
+              <input id="hotelName" required />
+              <label>Contact Person</label>
+              <input id="hotelContact" required />
+              <label>Phone</label>
+              <input id="hotelPhone" required />
+              <label>Product</label>
+              <input id="hotelProduct" required />
+              <label>Quantity</label>
+              <input id="hotelQuantity" type="number" required />
+              <label>Delivery Date</label>
+              <input id="hotelDeliveryDate" type="date" required />
+              <label>Special Instructions</label>
+              <textarea id="hotelInstructions"></textarea>
+              <label>Payment Status</label>
+              <select id="hotelPaymentStatus">
+                <option>Pending</option>
+                <option>Paid</option>
+                <option>Partial</option>
+              </select>
+              <div class="button-row">
+                <button type="submit">Save Hotel Order</button>
+                <button type="button" id="cancelHotelOrder" class="secondary-btn">Cancel</button>
+              </div>
+            </form>
+            <div class="card">
+              <div class="section-head compact">
+                <h4>Search Hotel Orders</h4>
+              </div>
+              <input id="hotelSearch" placeholder="Search by hotel or product" />
+            </div>
+          </div>
+          <div class="card table-card">
+            <table>
+              <thead>
+                <tr>
+                  <th>Hotel</th>
+                  <th>Contact</th>
+                  <th>Product</th>
+                  <th>Qty</th>
+                  <th>Delivery</th>
+                  <th>Payment</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="hotelOrderTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="products" class="panel">
+          <div class="section-head">
+            <div>
+              <h3>Ready-Made Products</h3>
+              <p>Track value-added products with pricing, stock, and availability.</p>
+            </div>
+          </div>
+          <div class="form-grid">
+            <form id="productForm" class="card form-card">
+              <input type="hidden" id="productId" />
+              <label>Product Name</label>
+              <select id="productName">
+                <option>Wheat Flour</option>
+                <option>Sathu Maavu</option>
+                <option>Chilli Powder</option>
+                <option>Turmeric Powder</option>
+                <option>Coriander Powder</option>
+                <option>Sambar Powder</option>
+                <option>Fish Curry Powder</option>
+                <option>Kudimilagu Powder</option>
+              </select>
+              <label>Price</label>
+              <input id="productPrice" type="number" required />
+              <label>Stock</label>
+              <input id="productStock" type="number" required />
+              <label>Availability</label>
+              <select id="productAvailability">
+                <option>In Stock</option>
+                <option>Low Stock</option>
+                <option>Out of Stock</option>
+              </select>
+              <label>Image</label>
+              <input id="productImage" type="text" placeholder="Paste image URL or leave blank" />
+              <div class="button-row">
+                <button type="submit">Save Product</button>
+                <button type="button" id="cancelProduct" class="secondary-btn">Cancel</button>
+              </div>
+            </form>
+            <div class="card">
+              <div class="section-head compact">
+                <h4>Product Search</h4>
+              </div>
+              <input id="productSearch" placeholder="Search products" />
+            </div>
+          </div>
+          <div class="card table-card">
+            <table>
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="productTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="inventory" class="panel">
+          <div class="section-head">
+            <div>
+              <h3>Inventory Management</h3>
+              <p>Track raw materials and packaging supplies with alerts.</p>
+            </div>
+          </div>
+          <div class="form-grid">
+            <form id="inventoryForm" class="card form-card">
+              <input type="hidden" id="inventoryId" />
+              <label>Item Name</label>
+              <select id="inventoryName">
+                <option>Wheat</option>
+                <option>Rice</option>
+                <option>Ragi</option>
+                <option>Sugar</option>
+                <option>Chilli</option>
+                <option>Turmeric</option>
+                <option>Coriander</option>
+                <option>Health Mix Ingredients</option>
+                <option>Covers</option>
+                <option>Labels</option>
+                <option>Bags</option>
+              </select>
+              <label>Stock Quantity</label>
+              <input id="inventoryStock" type="number" required />
+              <label>Low Stock Threshold</label>
+              <input id="inventoryThreshold" type="number" required />
+              <label>Status</label>
+              <select id="inventoryStatus">
+                <option>In Stock</option>
+                <option>Low Stock</option>
+                <option>Out of Stock</option>
+              </select>
+              <div class="button-row">
+                <button type="submit">Save Inventory</button>
+                <button type="button" id="cancelInventory" class="secondary-btn">Cancel</button>
+              </div>
+            </form>
+            <div class="card">
+              <div class="section-head compact">
+                <h4>Search Inventory</h4>
+              </div>
+              <input id="inventorySearch" placeholder="Search item" />
+            </div>
+          </div>
+          <div class="card table-card">
+            <table>
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Stock</th>
+                  <th>Threshold</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="inventoryTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="billing" class="panel">
+          <div class="section-head">
+            <div>
+              <h3>Billing & Payments</h3>
+              <p>Issue payments and track balances for orders and deliveries.</p>
+            </div>
+          </div>
+          <div class="form-grid">
+            <form id="billingForm" class="card form-card">
+              <input type="hidden" id="invoiceId" />
+              <label>Invoice Number</label>
+              <input id="invoiceNumber" required />
+              <label>Customer</label>
+              <input id="invoiceCustomer" required />
+              <label>Amount</label>
+              <input id="invoiceAmount" type="number" required />
+              <label>Payment Method</label>
+              <select id="invoiceMethod">
+                <option>Cash</option>
+                <option>UPI</option>
+                <option>Card</option>
+                <option>Credit</option>
+              </select>
+              <label>Payment Status</label>
+              <select id="invoiceStatus">
+                <option>Pending</option>
+                <option>Paid</option>
+                <option>Partial</option>
+              </select>
+              <label>Payment Date</label>
+              <input id="invoiceDate" type="date" required />
+              <label>Balance</label>
+              <input id="invoiceBalance" type="number" required />
+              <div class="button-row">
+                <button type="submit">Generate Invoice</button>
+                <button type="button" id="cancelInvoice" class="secondary-btn">Cancel</button>
+              </div>
+            </form>
+            <div class="card">
+              <h4>Billing Notes</h4>
+              <p>Use cash, UPI, card, or credit modes and maintain clear balances.</p>
+            </div>
+          </div>
+          <div class="card table-card">
+            <table>
+              <thead>
+                <tr>
+                  <th>Invoice</th>
+                  <th>Customer</th>
+                  <th>Amount</th>
+                  <th>Method</th>
+                  <th>Status</th>
+                  <th>Balance</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="billingTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="tracking" class="panel">
+          <div class="section-head">
+            <div>
+              <h3>Order Tracking</h3>
+              <p>Monitor each order across production stages.</p>
+            </div>
+          </div>
+          <div class="card table-card">
+            <table>
+              <thead>
+                <tr>
+                  <th>Order</th>
+                  <th>Customer</th>
+                  <th>Product</th>
+                  <th>Status</th>
+                  <th>Delivery Date</th>
+                </tr>
+              </thead>
+              <tbody id="trackingTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="reports" class="panel">
+          <div class="section-head">
+            <div>
+              <h3>Reports</h3>
+              <p>Review business performance with ready-to-view tables.</p>
+            </div>
+          </div>
+          <div class="card">
+            <h4>Daily Sales</h4>
+            <table>
+              <thead>
+                <tr><th>Metric</th><th>Value</th></tr>
+              </thead>
+              <tbody id="dailySalesReport"></tbody>
+            </table>
+          </div>
+          <div class="card">
+            <h4>Weekly Sales</h4>
+            <table>
+              <thead>
+                <tr><th>Metric</th><th>Value</th></tr>
+              </thead>
+              <tbody id="weeklySalesReport"></tbody>
+            </table>
+          </div>
+          <div class="card">
+            <h4>Monthly Sales</h4>
+            <table>
+              <thead>
+                <tr><th>Metric</th><th>Value</th></tr>
+              </thead>
+              <tbody id="monthlySalesReport"></tbody>
+            </table>
+          </div>
+          <div class="card">
+            <h4>Customer, Hotel, Inventory & Pending Orders</h4>
+            <table>
+              <thead>
+                <tr><th>Category</th><th>Count</th></tr>
+              </thead>
+              <tbody id="summaryReport"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="notifications" class="panel">
+          <div class="section-head">
+            <div>
+              <h3>Notifications</h3>
+              <p>Quick alerts for stock, pending work, and delivery reminders.</p>
+            </div>
+          </div>
+          <div id="notificationCards" class="notification-grid"></div>
+        </section>
+
+        <section id="profile" class="panel">
+          <div class="section-head">
+            <div>
+              <h3>User Profile</h3>
+              <p>Manage your account details and access preferences.</p>
+            </div>
+          </div>
+          <div class="profile-layout">
+            <div class="card profile-card">
+              <img id="profilePhoto" class="profile-photo" alt="Profile Photo" />
+              <h4 id="profileName"></h4>
+              <p id="profileRole"></p>
+              <ul class="profile-details">
+                <li><strong>Email:</strong> <span id="profileEmail"></span></li>
+                <li><strong>Mobile:</strong> <span id="profileMobile"></span></li>
+                <li><strong>Username:</strong> <span id="profileUsername"></span></li>
+                <li><strong>Last Login:</strong> <span id="profileLastLogin"></span></li>
+                <li><strong>Account Status:</strong> <span id="profileStatus"></span></li>
+              </ul>
+            </div>
+            <div class="card form-card">
+              <form id="profileForm">
+                <label>Full Name</label>
+                <input id="profileFullName" />
+                <label>Username</label>
+                <input id="profileUsernameInput" />
+                <label>Email</label>
+                <input id="profileEmailInput" type="email" />
+                <label>Mobile Number</label>
+                <input id="profileMobileInput" />
+                <label>User Role</label>
+                <input id="profileRoleInput" />
+                <label>Profile Photo URL</label>
+                <input id="profilePhotoInput" type="text" placeholder="Paste image URL" />
+                <label>Change Password</label>
+                <input id="profilePassword" type="password" placeholder="New password" />
+                <div class="button-row">
+                  <button type="submit">Save Profile</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
